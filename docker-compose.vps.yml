@@ -1,0 +1,15 @@
+# VPS com nginx já na frente (portas 80/443): só o app, escutando em 127.0.0.1.
+# Uso na VPS:  docker compose -f docker-compose.vps.yml up -d --build
+services:
+  app:
+    build: .
+    container_name: replog
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    volumes:
+      - ./data:/app/data          # banco (replog.db) e backups (data/backups)
+    ports:
+      - "127.0.0.1:3100:3000"
