@@ -6,7 +6,7 @@ set -euo pipefail
 HOST=${HOST:-hostinger-vps}
 DIR=${DIR:-apps/replog}
 
-tar czf - --exclude=node_modules --exclude=data --exclude=.env --exclude=test \
+tar czf - --exclude=node_modules \
   package.json package-lock.json Dockerfile .dockerignore docker-compose.vps.yml \
   .env.example server client deploy \
   | ssh "$HOST" "mkdir -p $DIR/data && cd $DIR && tar xzf - && \
